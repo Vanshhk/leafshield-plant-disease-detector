@@ -11,8 +11,6 @@ leafshield-plant-disease-detector/
 ├── split_data.py                 # Splits Dataset/ into 70/15/15 train/validate/test
 ├── chan.py                       # Alternate CNN training script (Windows paths)
 ├── merge_model.py                # Reassembles plant_classifier.keras from part1 & part2
-├── plant_classifier.keras.part1  # Trained CNN model — Part 1 (~75 MiB)
-├── plant_classifier.keras.part2  # Trained CNN model — Part 2 (~75 MiB)
 ├── accuracy.png                  # Training vs. validation accuracy curve
 ├── loss.png                      # Training vs. validation loss curve
 ├── requirements.txt              # Python dependencies
@@ -20,8 +18,13 @@ leafshield-plant-disease-detector/
 └── README.md                     # Project documentation
 ```
 
+And attached to the **[v1.0.0 GitHub Release](https://github.com/Vanshhk/leafshield-plant-disease-detector/releases/tag/v1.0.0)**:
+
+- `plant_classifier.keras.part1` — Trained CNN model, Part 1 (74.97 MiB)
+- `plant_classifier.keras.part2` — Trained CNN model, Part 2 (74.97 MiB)
+
 > **Why is the model split into two parts?**  
-> `plant_classifier.keras` is ~150 MiB, which exceeds GitHub's 100 MB per-file limit. It is split into `plant_classifier.keras.part1` and `plant_classifier.keras.part2` (~75 MiB each). Run `python merge_model.py` to reconstruct and SHA-256 verify the original model file.
+> `plant_classifier.keras` is ~150 MiB, which exceeds GitHub's 100 MB per-file limit for git commits. Both parts are hosted as binary assets on [Release v1.0.0](https://github.com/Vanshhk/leafshield-plant-disease-detector/releases/tag/v1.0.0). Run `python merge_model.py` after downloading both files to reconstruct and SHA-256 verify the original model.
 
 ## Supported Classes (23)
 
@@ -47,9 +50,12 @@ The CNN model was trained for **40 epochs** on 256×256 RGB leaf images with dat
 pip install -r requirements.txt
 ```
 
-### 2. Reassemble the trained model
+### 2. Download and reassemble the trained model
+
+Download both model parts from [Release v1.0.0](https://github.com/Vanshhk/leafshield-plant-disease-detector/releases/tag/v1.0.0) into the project root (or use the GitHub CLI):
 
 ```bash
+gh release download v1.0.0 -R Vanshhk/leafshield-plant-disease-detector
 python merge_model.py
 ```
 
