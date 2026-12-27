@@ -1,0 +1,17 @@
+# Datasets (excluded due to size)
+Dataset/
+split_dataset/
+
+# Merged model file (stored in repo as part1 & part2 to stay under GitHub's 100 MB file limit)
+plant_classifier.keras
+plant_disease_detector.keras
+
+# Python environments & cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+cnn_env/
+
+# OS files
+.DS_Store
